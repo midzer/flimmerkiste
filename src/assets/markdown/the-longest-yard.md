@@ -7,7 +7,7 @@
 
 01. 0:00:00 Käpt'n Kanone & The Hooks On Fire - Pirate Medley
 02. 0:05:16 Cosmo Sheldrake - Splosh
-03. 0:07:26 Ersatzkopf - Kiffverbot Für Hippies
+03. 0:07:26 ERSATZKOPF - kiffverbot für hippies
 04. 0:09:08 Miirtek x Marti Fischer - Yoga
 05. 0:11:34 Tommy Cash - X-RAY
 06. 0:15:22 Dune - Million Miles From Home
@@ -15,7 +15,7 @@
 08. 0:25:22 Solee - Impressed
 09. 0:29:50 Trentemøller - Sycamore Feeling (Gui Boratto Remix)
 10. 0:36:14 Sascha Braemer - People (Orginal Version)
-11. 0:39:10 Joseph Disco - Ich bin raus (Joseph Disco edit)
+11. 0:39:10 Joseph Disco - Ich bin raus (Joseph Disco Edit)
 12. 0:43:38 Umami - I Come To You
 13. 0:47:54 Kölsch - Loreley
 14. 0:54:24 Chelsea Wolfe - The Warden (Maceo Plex Remix)
@@ -36,7 +36,7 @@
 29. 2:09:44 Riva Starr - Black Cat, White Cat
 30. 2:15:06 Breeze and The Sun, Mike Dem, Neil Amarey - Vamizi (Mos Of The Moon Mix)
 31. 2:17:30 Tapesh - All Day Long (Original Mix)
-32. 2:24:38 11 11 - Tourist Trap (Jamie Jones Remix)
+32. 2:24:38 11_11 - Tourist Trap (Jamie Jones Remix)
 33. 2:29:12 Gui Boratto - Beautiful Life
 34. 2:37:14 Lana Del Rey - Ride (Barretso Remix)
 35. 2:41:14 Egotronic - Lustprinzip
@@ -45,7 +45,7 @@
 38. 2:53:52 Miss Kittin & The Hacker - L'Homme Dans L'Ombre
 39. 2:57:04 Frittenbude - Mindestens in 1000 Jahren
 40. 3:01:38 Hennes & Cold - The Second Trip (DJ Scot Project Remix)
-41. 3:09:00 Picard/DJ Arne L. II + DJ Mirko Milano - Assimilation
+41. 3:09:00 DJ Arne L. II + DJ Mirko Milano - Assimilation
 42. 3:16:10 Nick Beat - Technodisco (Axel Konrad Remix)
 43. 3:19:46 DuMonde - Never Look Back (DuMonde Full On Vocal)
 44. 3:28:56 Tony Rohr - Scary Lab (Acid Version)
