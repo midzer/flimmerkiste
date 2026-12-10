@@ -22,6 +22,9 @@
 </video>
 }
 <div class="post-navigation">
+@if (category()) {
+  <a href="/?cat={{ category() }}">More {{ category() }}</a>
+}
 @if (prevPost) {
   <a [routerLink]="['/', prevPost.name.toLowerCase().split(' ').join('-')]">
     ← {{ prevPost.name }}

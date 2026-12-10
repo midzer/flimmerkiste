@@ -22,6 +22,7 @@ import { Mp3filePipe } from '../mp3file.pipe';
 
 export class ContentComponent {
   name = signal('');
+  category = signal('');
   hasAudio: boolean = false;
   hasVideo: boolean = false;
   baseTitle: string = "Flimmerkiste";
@@ -46,6 +47,7 @@ export class ContentComponent {
         if (post.name.toLowerCase() === name) {
           this.currentIndex = i;
           pageTitle = post.name;
+          this.category.set(post.category);
           switch (post.category) {
             case 'DJ Sets':
             case 'Audio':
