@@ -1,6 +1,6 @@
-import { HttpClient, provideHttpClient, withXhr } from '@angular/common/http';
-import { ApplicationConfig, SecurityContext } from '@angular/core';
-import { provideZonelessChangeDetection } from '@angular/core';
+import { HttpClient, provideHttpClient } from '@angular/common/http';
+import { ApplicationConfig, SecurityContext, provideZonelessChangeDetection } from '@angular/core';
+import { provideClientHydration } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 
@@ -11,7 +11,8 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZonelessChangeDetection(),
     provideRouter(routes),
-    provideHttpClient(withXhr()),
+    provideHttpClient(),
+    provideClientHydration(),
     provideMarkdown({
       loader: HttpClient,
       markedExtensions: [{

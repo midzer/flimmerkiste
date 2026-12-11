@@ -7,12 +7,11 @@
   </button>
 </nav>
 <ul [hidden]="!showToc" class="toc"></ul>
-<markdown [src]="'/assets/markdown/' + name() + '.md'" (load)="onLoad()" [disableSanitizer]="true"></markdown>
 @if (hasAudio) {
-  <audio controls playsinline preload="metadata">
-    <source src="{{name() | mp3file}}" type="audio/mpeg">
-    Your browser does not support audio element
-  </audio>
+<audio controls playsinline preload="metadata">
+  <source src="{{name() | mp3file}}" type="audio/mpeg">
+  Your browser does not support audio element
+</audio>
 }
 @if (hasVideo) {
 <video controls playsinline preload="metadata">
@@ -20,6 +19,13 @@
   <source src="{{name() | mp4file}}" type='video/mp4; codecs="avc1.42c01e, mp4a.40.2"'>
   Your browser does not support video element
 </video>
+}
+<markdown [src]="'/assets/markdown/' + name() + '.md'" (load)="onLoad()" [disableSanitizer]="true"></markdown>
+@if (hasAudio) {
+<a href="{{name() | mp3file}}" download>Download MP3</a>
+}
+@if (hasVideo) {
+<a href="{{name() | webmfile}}" download>Download WEBM</a> or <a href="{{name() | mp4file}}" download>Download MP4</a>
 }
 <div class="post-navigation">
 @if (category()) {

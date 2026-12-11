@@ -1,4 +1,5 @@
-import { Component, ViewEncapsulation, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, ViewEncapsulation, PLATFORM_ID, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Location } from '@angular/common';
 import { Title } from '@angular/platform-browser';
@@ -36,6 +37,7 @@ export class ContentComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly location = inject(Location);
   private readonly titleService = inject(Title);
+  private readonly platformId = inject(PLATFORM_ID);
 
   ngOnInit() {
     this.route.params.subscribe(params => {
@@ -78,6 +80,9 @@ export class ContentComponent {
   }
 
   onLoad(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
     if (this.hasAudio) {
       const audio = document.querySelector('audio');
       const items = Array.from(document.querySelectorAll('ol > li'));

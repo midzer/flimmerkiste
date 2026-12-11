@@ -1,4 +1,5 @@
-import { Component, signal, ViewChild, ElementRef } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, signal, ViewChild, ElementRef, PLATFORM_ID, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { jsSID } from './modules/jsSID';
@@ -18,6 +19,8 @@ import { TOOLS } from './tools';
 })
 
 export class PlayerComponent {
+
+  private readonly platformId = inject(PLATFORM_ID);
 
   @ViewChild('canvas') canvas: ElementRef<HTMLCanvasElement>;
 
@@ -55,6 +58,9 @@ export class PlayerComponent {
   selectedTool: string = this.randomFrom(TOOLS);
 
   ngOnInit() {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
     const query = window.location.search;
     if (!query) {
       return;

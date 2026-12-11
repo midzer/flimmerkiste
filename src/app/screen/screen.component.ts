@@ -1,4 +1,5 @@
-import { Component, ElementRef, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, ElementRef, PLATFORM_ID, inject, afterNextRender } from '@angular/core';
 import { RouterLinkActive, RouterLink, RouterOutlet, Router, NavigationEnd } from '@angular/router';
 
 import { MENU } from '../menu';
@@ -19,16 +20,17 @@ export class ScreenComponent {
   menu = MENU;
 
   private readonly router = inject(Router);
+  private readonly platformId = inject(PLATFORM_ID);
   private readonly host = inject(ElementRef).nativeElement;
 
+  constructor() {
+    afterNextRender(() => this.host.focus());
+  }
 
   ngOnInit() {
-    this.host.focus();
     this.router.events.subscribe(event => {
-      if (event instanceof NavigationEnd) {
-        // Reset scroll position
-        // after internal navigation
-        this.scrollToTop();
+      if (event instanceof NavigationEnd && isPlatformBrowser(this.platformId)) {
+        this.host.scrollTo({ top: 0 });
       }
     });
   }
