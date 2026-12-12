@@ -1,5 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import { Component, ViewEncapsulation, PLATFORM_ID, inject, signal } from '@angular/core';
+import { Component, ElementRef, ViewEncapsulation, PLATFORM_ID, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Location } from '@angular/common';
 import { Title } from '@angular/platform-browser';
@@ -23,6 +23,7 @@ import { Mp3filePipe } from '../mp3file.pipe';
 
 export class ContentComponent {
   name = signal('');
+  content = signal('');
   category = signal('');
   hasAudio: boolean = false;
   hasVideo: boolean = false;
@@ -38,8 +39,20 @@ export class ContentComponent {
   private readonly location = inject(Location);
   private readonly titleService = inject(Title);
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly host = inject(ElementRef).nativeElement as HTMLElement;
+
+  constructor() {
+    // The resolver already provided the content for the initial route.
+    this.content.set(this.route.snapshot.data['content'] ?? '');
+  }
 
   ngOnInit() {
+    // Resolved by markdownResolver before the route activates. Re-emits on
+    // every navigation, including when this component instance is reused.
+    this.route.data.subscribe(data => {
+      this.content.set(data['content'] ?? '');
+    });
+
     this.route.params.subscribe(params => {
       this.category.set('');
       this.hasAudio = false;
@@ -81,8 +94,8 @@ export class ContentComponent {
       return;
     }
     if (this.hasAudio) {
-      const audio = document.querySelector('audio');
-      const items = Array.from(document.querySelectorAll('ol > li'));
+      const audio = this.host.querySelector('audio');
+      const items = Array.from(this.host.querySelectorAll<HTMLLIElement>('ol > li'));
       items.forEach(item => {
         const duration = item.textContent.substring(0, 7);
         const span = document.createElement('span');
@@ -104,12 +117,12 @@ export class ContentComponent {
     const hash = window.location.hash;
     if (hash) {
       const id = window.decodeURIComponent(hash).replace('#', '');
-      const element = document.getElementById(id);
+      const element = this.host.querySelector('#' + CSS.escape(id));
       if (element) {
         element.scrollIntoView();
       }
     }
-    const elements = document.querySelectorAll('[id]:not(h1)');
+    const elements = this.host.querySelectorAll('h2[id], h3[id], h4[id]');
     elements.forEach(element => {
       const anchor = document.createElement('a');
       anchor.className = 'anchor-link';
@@ -155,9 +168,9 @@ export class ContentComponent {
   }
 
   generateTocList(): void {
-    this.tocList = document.querySelector('.toc');
+    this.tocList = this.host.querySelector<HTMLElement>('.toc');
     let currentH2Li = null;
-    const elements = document.querySelectorAll('h2[id],h3[id],h4[id]');
+    const elements = this.host.querySelectorAll('h2[id],h3[id],h4[id]');
     elements.forEach(element => {
       if (element.tagName === 'H2') {
         currentH2Li = this.createTocElement(element);

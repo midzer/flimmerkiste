@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 
 import { OverviewComponent } from './overview/overview.component';
 import { ContentComponent } from './content/content.component';
+import { markdownResolver } from './markdown.resolver';
 
 export const routes: Routes = [
   {
@@ -11,6 +12,7 @@ export const routes: Routes = [
   },
   {
     path: ':name',
-    component: ContentComponent
+    component: ContentComponent,
+    resolve: { content: markdownResolver }
   }
 ];

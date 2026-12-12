@@ -8,7 +8,7 @@
 </nav>
 <ul [hidden]="!showToc" class="toc"></ul>
 @if (hasAudio) {
-<audio controls playsinline preload="metadata">
+<audio controls preload="metadata">
   <source src="{{name() | mp3file}}" type="audio/mpeg">
   Your browser does not support audio element
 </audio>
@@ -20,7 +20,7 @@
   Your browser does not support video element
 </video>
 }
-<markdown [src]="'/assets/markdown/' + name() + '.md'" (load)="onLoad()" [disableSanitizer]="true"></markdown>
+<div markdown [data]="content()" (ready)="onLoad()" [disableSanitizer]="true"></div>
 @if (hasAudio) {
 <a href="{{name() | mp3file}}" download>Download MP3</a>
 }
