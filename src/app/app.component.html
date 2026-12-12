@@ -1,11 +1,13 @@
 <div class="container">
-    <video #video (click)="toggleVideo()" title="Toggle video" preload="none" loop muted playsinline width="2304" height="1440" poster="/assets/images/intro.webp">
+    <video id="bgvid" preload="none" loop muted playsinline width="2304" height="1440" poster="/assets/images/intro.webp">
         <source src="/video/intro.webm" type="video/webm; codecs=av01.0.12M.08">
         <source src="/video/intro.mp4" type="video/mp4; codecs=avc1.42c01e">
     </video>
-    <app-screen [hidden]="videoPlaying"></app-screen>
-    @defer (on immediate) {
-        <app-player [hidden]="videoPlaying"></app-player>
-        <app-eye [hidden]="videoPlaying"></app-eye>
+    <app-screen></app-screen>
+    @defer (on interaction) {
+        <app-player></app-player>
+        <app-eye></app-eye>
+    } @placeholder {
+        <img src="/assets/images/sol.svg" width="1000" height="913" alt="Summer of Love Herz">
     }
 </div>

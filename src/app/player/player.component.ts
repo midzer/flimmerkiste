@@ -57,6 +57,13 @@ export class PlayerComponent {
 
   selectedTool: string = this.randomFrom(TOOLS);
 
+  screen: HTMLElement;
+  video: HTMLVideoElement;
+  videoPlaying: boolean = false;
+  playVideoIcon: string = '/assets/icons/movie.svg';
+  pauseVideoIcon: string = '/assets/icons/movie-off.svg';
+  videoButtonIcon: string = this.playVideoIcon;
+
   ngOnInit() {
     if (!isPlatformBrowser(this.platformId)) {
       return;
@@ -504,5 +511,24 @@ export class PlayerComponent {
     document.body.appendChild(el);
     el.click();
     document.body.removeChild(el);
+  }
+
+  toggleVideo(): void {
+    if (!this.video) {
+      this.video = document.querySelector('video') as HTMLVideoElement;
+    }
+    if (!this.screen) {
+      this.screen = document.querySelector('app-screen');
+    }
+    if (this.videoPlaying) {
+      this.videoButtonIcon = this.playVideoIcon;
+      this.video.pause();
+    }
+    else {
+      this.videoButtonIcon = this.pauseVideoIcon;
+      this.video.play();
+    }
+    this.screen.classList.toggle('hide');
+    this.videoPlaying = !this.videoPlaying;
   }
 }

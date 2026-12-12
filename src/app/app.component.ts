@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, ViewChild, inject, Renderer2 } from '@angular/core';
+import { Component, HostListener, inject } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { EyeComponent } from './eye/eye.component';
@@ -13,24 +13,10 @@ import { ScreenComponent } from './screen/screen.component';
   imports: [ScreenComponent, PlayerComponent, EyeComponent]
 })
 export class AppComponent {
-  @ViewChild('video') video: ElementRef<HTMLVideoElement>;
-
-  videoPlaying = false;
-
   private readonly router = inject(Router);
 
   private sequence = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
   private state = 0;
-
-  toggleVideo(): void {
-    if (this.videoPlaying) {
-      this.video.nativeElement.pause();
-    }
-    else {
-      this.video.nativeElement.play();
-    }
-    this.videoPlaying = !this.videoPlaying;
-  }
 
   @HostListener('document:keyup', ['$event'])
   onKeyUp(ev: KeyboardEvent): void {

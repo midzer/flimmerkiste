@@ -41,24 +41,21 @@ export class ContentComponent {
 
   ngOnInit() {
     this.route.params.subscribe(params => {
-      let pageTitle = params['name'];
+      this.category.set('');
+      this.hasAudio = false;
+      this.hasVideo = false;
       this.name.set(params['name']);
+      let pageTitle = params['name'];
       const name = this.name().split('-').join(' ');
+
       for (let i = POSTS.length - 1; i >= 0 ; i--) {
+        this.currentIndex = i;
         const post = POSTS[i];
         if (post.name.toLowerCase() === name) {
-          this.currentIndex = i;
           pageTitle = post.name;
           this.category.set(post.category);
-          switch (post.category) {
-            case 'DJ Sets':
-            case 'Audio':
-              this.hasAudio = true;
-              break;
-            case 'Video':
-              this.hasVideo = true;
-              break;
-          }
+          this.hasAudio = post.category === 'DJ Sets' || post.category === 'Audio';
+          this.hasVideo = post.category === 'Video';
           break;
         }
       }

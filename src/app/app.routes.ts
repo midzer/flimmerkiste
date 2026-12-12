@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { OverviewComponent } from './overview/overview.component';
+import { ContentComponent } from './content/content.component';
 
 export const routes: Routes = [
   {
@@ -10,7 +11,6 @@ export const routes: Routes = [
   },
   {
     path: ':name',
-    loadComponent: () =>
-      import('./content/content.component').then(m => m.ContentComponent)
+    component: ContentComponent
   }
 ];
