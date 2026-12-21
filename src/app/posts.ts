@@ -2,6 +2,11 @@ import { Post } from './post';
 
 export const POSTS: Post[] = [
     {
+        name: 'Ohja',
+        date: '2026/12/20',
+        category: 'DJ Sets'
+    },
+    {
         name: 'The Longest Yard',
         date: '2026/12/10',
         category: 'DJ Sets'
