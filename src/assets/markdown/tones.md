@@ -4,15 +4,15 @@
 
 > The person, you are calling, is temporarily not available.
 
-This world needs more melodies again.
+The world needs more melodies again.
 
 ## Roque
 
-* Original [Source](https://www.telefon-treff.de/forum/thread/9075-ringtone-aus-mtv-werbung/?postID=1653386#post1653386)
+* [Original Source](https://www.telefon-treff.de/forum/thread/9075-ringtone-aus-mtv-werbung/?postID=1653386#post1653386)
 
-* [Listen!](/assets/tones/roque.webm)
+* [Listen](/assets/tones/roque.webm)
 
-* Download [.flac](/assets/tones/roque.flac) / [.mid](/assets/tones/roque.mid)
+* [Download FLAC](/assets/tones/roque.flac) / [Download MID](/assets/tones/roque.mid)
 
 * Sequence
   ```
@@ -21,11 +21,11 @@ This world needs more melodies again.
 
 ## Underpant
 
-* Extension of [Source](https://www.telefon-treff.de/forum/thread/9075-ringtone-aus-mtv-werbung/?postID=720437#post720437)
+* Extension of [Original Source](https://www.telefon-treff.de/forum/thread/9075-ringtone-aus-mtv-werbung/?postID=720437#post720437)
 
-* [Listen!](/assets/tones/underpant.webm)
+* [Listen](/assets/tones/underpant.webm)
 
-* Download [.flac](/assets/tones/underpant.flac) / [.mid](/assets/tones/underpant.mid)
+* [Download FLAC](/assets/tones/underpant.flac) / [Download MID](/assets/tones/underpant.mid)
 
 * Sequence
   ```
