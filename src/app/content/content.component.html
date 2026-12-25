@@ -27,28 +27,30 @@
 @if (hasVideo) {
 <a href="{{name() | webmfile}}" download>Download WEBM</a> or <a href="{{name() | mp4file}}" download>Download MP4</a>
 }
+@if (prevPost || randomPost || nextPost) {
 <div class="post-navigation">
 @if (category()) {
   <a href="/?cat={{ category() }}">More {{ category() }}</a>
 }
 @if (prevPost) {
-  <a [routerLink]="['/', prevPost.name.toLowerCase().split(' ').join('-')]">
+  <a [routerLink]="['/', prevPost.name | blank2dash]">
     ← {{ prevPost.name }}
   </a>
 }
 
 @if (randomPost) {
-  <a [routerLink]="['/', randomPost.name.toLowerCase().split(' ').join('-')]">
+  <a [routerLink]="['/', randomPost.name | blank2dash]">
     Random post
   </a>
 }
 
 @if (nextPost) {
-  <a [routerLink]="['/', nextPost.name.toLowerCase().split(' ').join('-')]">
+  <a [routerLink]="['/', nextPost.name | blank2dash]">
     {{ nextPost.name }} →
   </a>
 }
 </div>
+}
 
 <a href="https://human-made.site/"><b>human</b>-made webring</a>
 <div>

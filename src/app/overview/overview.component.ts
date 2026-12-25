@@ -1,6 +1,5 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
-import { LowerCasePipe } from '@angular/common';
 
 import { Blank2dashPipe } from '../blank2dash.pipe';
 import { POSTS } from '../posts';
@@ -11,7 +10,7 @@ import { Post } from '../post';
   templateUrl: './overview.component.html',
   styleUrls: ['./overview.component.scss'],
   standalone: true,
-  imports: [RouterLink, LowerCasePipe, Blank2dashPipe],
+  imports: [RouterLink, Blank2dashPipe],
 })
 export class OverviewComponent {
   posts = POSTS;

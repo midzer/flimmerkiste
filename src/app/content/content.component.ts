@@ -3,11 +3,14 @@ import { Component, ElementRef, ViewEncapsulation, PLATFORM_ID, inject, signal }
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Location } from '@angular/common';
 import { Title } from '@angular/platform-browser';
+import { combineLatest } from 'rxjs';
 
 import { MarkdownComponent } from 'ngx-markdown';
 
+import { Blank2dashPipe } from '../blank2dash.pipe';
 import { POSTS } from '../posts';
 import { Post } from '../post';
+import { slugify } from '../slugify';
 import { WebmfilePipe } from '../webmfile.pipe';
 import { Mp4filePipe } from '../mp4file.pipe';
 import { Mp3filePipe } from '../mp3file.pipe';
@@ -18,7 +21,7 @@ import { Mp3filePipe } from '../mp3file.pipe';
     styleUrls: ['./content.component.scss'],
     encapsulation: ViewEncapsulation.None,
     standalone: true,
-    imports: [MarkdownComponent, Mp3filePipe, Mp4filePipe, WebmfilePipe, RouterLink]
+    imports: [MarkdownComponent, Mp3filePipe, Mp4filePipe, WebmfilePipe, RouterLink, Blank2dashPipe]
 })
 
 export class ContentComponent {
@@ -47,31 +50,32 @@ export class ContentComponent {
   }
 
   ngOnInit() {
-    // Resolved by markdownResolver before the route activates. Re-emits on
-    // every navigation, including when this component instance is reused.
-    this.route.data.subscribe(data => {
+    // Resolved by markdownResolver before the route activates.
+    combineLatest([this.route.params, this.route.data]).subscribe(([params, data]) => {
       this.content.set(data['content'] ?? '');
+      this.applyRouteMetadata(params['name'] ?? '');
     });
+  }
 
-    this.route.params.subscribe(params => {
-      this.category.set('');
-      this.hasAudio = false;
-      this.hasVideo = false;
-      this.name.set(params['name']);
-      let pageTitle = params['name'];
-      const name = this.name().split('-').join(' ');
+  private applyRouteMetadata(name: string): void {
+    this.name.set(name);
+    this.category.set('');
+    this.hasAudio = false;
+    this.hasVideo = false;
+    this.prevPost = undefined;
+    this.nextPost = undefined;
+    this.randomPost = undefined;
+    this.currentIndex = POSTS.findIndex(post => slugify(post.name) === name);
 
-      for (let i = POSTS.length - 1; i >= 0 ; i--) {
-        this.currentIndex = i;
-        const post = POSTS[i];
-        if (post.name.toLowerCase() === name) {
-          pageTitle = post.name;
-          this.category.set(post.category);
-          this.hasAudio = post.category === 'DJ Sets' || post.category === 'Audio';
-          this.hasVideo = post.category === 'Video';
-          break;
-        }
-      }
+    const post = this.currentIndex >= 0 ? POSTS[this.currentIndex] : undefined;
+    let pageTitle = name;
+
+    if (post) {
+      pageTitle = post.name;
+      this.category.set(post.category);
+      this.hasAudio = post.category === 'DJ Sets' || post.category === 'Audio';
+      this.hasVideo = post.category === 'Video';
+
       if (this.currentIndex > 0) {
         this.prevPost = POSTS[this.currentIndex - 1];
       }
@@ -81,12 +85,16 @@ export class ContentComponent {
 
       const others = POSTS.filter((_, i) => i !== this.currentIndex);
       if (others.length) {
-        const randIndex = Math.floor(Math.random() * others.length);
-        this.randomPost = others[randIndex];
+        this.randomPost = others[Math.floor(Math.random() * others.length)];
       }
+    } else {
+      const heading = this.content().match(/^#\s+(.+)$/m);
+      if (heading) {
+        pageTitle = heading[1].trim();
+      }
+    }
 
-      this.titleService.setTitle(pageTitle + ' | ' + this.baseTitle);
-    });
+    this.titleService.setTitle(pageTitle + ' | ' + this.baseTitle);
   }
 
   onLoad(): void {

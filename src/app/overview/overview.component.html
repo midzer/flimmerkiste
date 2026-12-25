@@ -2,7 +2,7 @@
 <ul>
   @for (post of posts; track post) {
     <li>
-      <a [routerLink]="[post.name | lowercase | blank2dash]">{{post.name}}</a>
+      <a [routerLink]="[post.name | blank2dash]">{{post.name}}</a>
       <span [class.active]="active" (click)="toggleCategory(post.category)">{{post.category}}</span>
       <div>{{post.date}}</div>
     </li>
