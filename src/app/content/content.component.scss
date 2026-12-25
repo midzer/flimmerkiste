@@ -93,6 +93,11 @@ app-content {
     border-bottom: 1px solid var(--grey);
   }
 
+  .toc {
+    list-style: none;
+    padding-left: 0;
+  }
+
   @media (min-width: 576px) {
     .toc {
       columns: 2;
@@ -105,9 +110,15 @@ app-content {
     }
   }
 
-  @media (min-width: 1200px) {
+  @media (min-width: 996px) {
     .toc {
       columns: 4;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .toc {
+      columns: 5;
     }
   }
 }
