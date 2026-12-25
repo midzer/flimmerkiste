@@ -2,13 +2,12 @@
     position: absolute;
     top: 0;
     left: 0;
-    width: 72.5%;
+    width: 75.7%;
     height: 100vh;
     height: 100dvh;
     background-color: var(--bgcolor);
     overflow-y: scroll;
     scrollbar-width: thin;
-    padding: 0 0.375rem;
     opacity: 1;
     transition: opacity 1s;
     &.hide {
@@ -77,8 +76,8 @@ button {
 
 @media (min-width: 768px) {
     :host {
-        width: 75.7%;
-        height: 72.5%;
+        aspect-ratio: 832 / 498;
+        height: auto;
         padding: 0;
     }
 }

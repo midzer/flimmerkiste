@@ -8,6 +8,7 @@ video {
     display: block;
     width: 100%;
     height: auto;
+    aspect-ratio: 2304 / 1440;
 }
 
 img {
@@ -20,14 +21,13 @@ img {
     cursor: pointer;
 }
 
-@media (min-width: 576px) {
+@media (min-width: 996px) {
     .container {
         position: relative;
     }
-    
+
     video {
         height: 100vh;
-        width: auto;
     }
 
     img {
