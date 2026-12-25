@@ -2,7 +2,7 @@
     position: absolute;
     top: 0;
     left: 0;
-    width: 75.8%;
+    width: 72.5%;
     height: 100vh;
     height: 100dvh;
     padding: 0 0.375rem;
@@ -77,6 +77,7 @@ button {
 
 @media (min-width: 768px) {
     :host {
+        width: 75.8%;
         aspect-ratio: 834 / 498;
         height: auto;
         padding: 0;
