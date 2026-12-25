@@ -57,5 +57,9 @@ src/assets/pictures/
 # Tones
 src/assets/tones/
 
+# Games
+src/assets/games/
+
 # Other
 ninja.md
+src/assets/ninja/
