@@ -1,6 +1,6 @@
 # How to optimize websites for performance
 
-![Header Loading](/assets/images/loading.webp)
+<img src="/assets/images/loading.webp" alt="Header Loading" width="800" height="450">
 
 Mobile bandwidth is limited in many places. Sites may take ages to load on 3G. I’m going to explain ways to vastly improve performance.
 

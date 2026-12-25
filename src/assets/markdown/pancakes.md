@@ -1,6 +1,6 @@
 # Pancakes (American style)
 
-![Frische Pancakes auf einem Teller](/assets/pictures/pancakes.webp)
+<img src="/assets/pictures/pancakes.webp" alt="Frische Pancakes auf einem Teller" width="1000" height="750">
 
 * 2 Tassen Haferflocken
 * 500g Buttermilch

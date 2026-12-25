@@ -1,6 +1,6 @@
 # Eierlikörkuchen
 
-![Zwei Stücke vom Eierlikörkuchen auf einem Teller und daneben der ganze Kuchen](/assets/pictures/eierlikoerkuchen.webp)
+<img src="/assets/pictures/eierlikoerkuchen.webp" alt="Zwei Stücke vom Eierlikörkuchen auf einem Teller und daneben der ganze Kuchen" width="1000" height="750">
 
 Einer meiner Lieblingskuchen, kurzum: super einfach, super lecker, super schnell.
 
