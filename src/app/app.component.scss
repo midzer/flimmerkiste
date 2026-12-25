@@ -2,6 +2,7 @@
     font-family: 'Roboto', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
     line-height: 1.6;
     color: var(--lightgrey);
+    position: relative;
 }
 
 video {
@@ -22,10 +23,6 @@ img {
 }
 
 @media (min-width: 996px) {
-    .container {
-        position: relative;
-    }
-
     video {
         height: 100vh;
     }
