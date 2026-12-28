@@ -1,6 +1,6 @@
 <app-page-nav></app-page-nav>
 <h1>Games</h1>
-<p>I collect and create <a href="https://emscripten.org/">Emscripten</a> web ports, mostly discovered at <a href="https://osgameclones.com/">Open Source Game Clones</a>. Each get a "ninja rating" of 1-5 🥷 depending on the fun, overall impression and quality of the port. Untested games get a 🐱 (temporarily).</p>
+<p>I create <a href="https://emscripten.org/">Emscripten</a> web ports, mostly discovered at <a href="https://osgameclones.com/">Open Source Game Clones</a>. Each get a "ninja rating" of 1-5 🥷 depending on the fun, overall impression and quality of the port. Untested games get a 🐱 (temporarily).</p>
 <form class="filters" role="search" (submit)="$event.preventDefault()">
   <label class="search">Search
     <input #searchInput type="search" placeholder="Name or original" autocomplete="off" [value]="search()" (input)="search.set(searchInput.value)">
@@ -87,7 +87,7 @@
           @if (game.wiki) { <a [href]="game.wiki" [attr.aria-label]="game.name + ' wiki'">Wiki</a> }
           @if (game.play) {
             <a class="play" [href]="game.play" target="_blank" rel="noopener"
-              [attr.aria-label]="'Play ' + game.name + (isExternal(game) ? ' on external site' : '') + ' (new tab)'">Play{{ isExternal(game) ? ' external' : '' }}</a>
+              [attr.aria-label]="'Play ' + game.name + ' (new tab)'">Play</a>
           } @else {
             <span>Currently unavailable</span>
           }

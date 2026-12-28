@@ -127,10 +127,6 @@ export class GamesComponent {
     return game.multiplayer ? 'Multiplayer' : 'Singleplayer';
   }
 
-  isExternal(game: Game): boolean {
-    return !game.play.startsWith('/');
-  }
-
   private compare(a: Game, b: Game): number {
     const key = this.sortKey();
     const byName = a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
