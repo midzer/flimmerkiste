@@ -20,6 +20,7 @@
     "@angular/platform-server": "^22.0.0",
     "@angular/router": "^22.0.0",
     "@angular/ssr": "^22.0.0",
+    "@midzer/tobii": "^3.3.1",
     "express": "^5.1.0",
     "marked-gfm-heading-id": "^4.1.2",
     "ngx-markdown": "^22.0.0"

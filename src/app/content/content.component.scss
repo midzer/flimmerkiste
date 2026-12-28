@@ -73,15 +73,6 @@ app-content {
     opacity: 0;
   }
 
-  nav {
-    position: sticky;
-    top: 0;
-    background-color: var(--bgcolor);
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 1rem;
-  }
-
   .post-navigation {
     display: flex;
     flex-wrap: wrap;
@@ -91,34 +82,5 @@ app-content {
     padding: 0.75rem 0;
     border-top: 1px solid var(--grey);
     border-bottom: 1px solid var(--grey);
-  }
-
-  .toc {
-    list-style: none;
-    padding-left: 0;
-  }
-
-  @media (min-width: 576px) {
-    .toc {
-      columns: 2;
-    }
-  }
-
-  @media (min-width: 768px) {
-    .toc {
-      columns: 3;
-    }
-  }
-
-  @media (min-width: 996px) {
-    .toc {
-      columns: 4;
-    }
-  }
-
-  @media (min-width: 1200px) {
-    .toc {
-      columns: 5;
-    }
   }
 }

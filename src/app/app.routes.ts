@@ -9,6 +9,11 @@ export const routes: Routes = [
     title: 'Flimmerkiste'
   },
   {
+    path: 'games',
+    loadComponent: () => import('./games/games.component').then(m => m.GamesComponent),
+    title: 'Games | Flimmerkiste'
+  },
+  {
     path: ':name',
     loadChildren: () => import('./content/content.routes').then(m => m.contentRoutes)
   },

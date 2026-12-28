@@ -1,12 +1,4 @@
-<nav>
-  <button (click)="goBack()" title="Go back"><img src="/assets/icons/arrow-back.svg" width="24" height="24" alt="Arrow back"></button>
-  <button (click)="share($event)" title="Share page"><img src="/assets/icons/share.svg" width="24" height="24" alt="Share"></button>
-  <button (click)="toggle()" title="Toggle TOC">
-    <img [src]="showToc ? '/assets/icons/table-off.svg' : '/assets/icons/table.svg'"
-        width="24" height="24" alt="TOC">
-  </button>
-</nav>
-<ul [hidden]="!showToc" class="toc"></ul>
+<app-page-nav></app-page-nav>
 @if (hasAudio) {
 <audio controls preload="metadata">
   <source src="{{name() | mp3file}}" type="audio/mpeg">
@@ -52,7 +44,4 @@
 </div>
 }
 
-<a href="https://human-made.site/"><b>human</b>-made webring</a>
-<div>
-  <a href="https://human-made.site?prev&referer=https://midzer.de">prev</a> | <a href="https://human-made.site?random&referer=https://midzer.de">random</a> | <a href="https://human-made.site?next&referer=https://midzer.de">next</a>
-</div>
+<app-webring></app-webring>

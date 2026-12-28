@@ -1,7 +1,6 @@
 import { isPlatformBrowser } from '@angular/common';
 import { Component, ElementRef, ViewEncapsulation, PLATFORM_ID, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Location } from '@angular/common';
 import { Title } from '@angular/platform-browser';
 import { combineLatest } from 'rxjs';
 
@@ -14,6 +13,8 @@ import { slugify } from '../slugify';
 import { WebmfilePipe } from '../webmfile.pipe';
 import { Mp4filePipe } from '../mp4file.pipe';
 import { Mp3filePipe } from '../mp3file.pipe';
+import { PageNavComponent } from '../page-nav/page-nav.component';
+import { WebringComponent } from '../webring/webring.component';
 
 @Component({
     selector: 'app-content',
@@ -21,7 +22,7 @@ import { Mp3filePipe } from '../mp3file.pipe';
     styleUrls: ['./content.component.scss'],
     encapsulation: ViewEncapsulation.None,
     standalone: true,
-    imports: [MarkdownComponent, Mp3filePipe, Mp4filePipe, WebmfilePipe, RouterLink, Blank2dashPipe]
+    imports: [MarkdownComponent, Mp3filePipe, Mp4filePipe, WebmfilePipe, RouterLink, Blank2dashPipe, PageNavComponent, WebringComponent]
 })
 
 export class ContentComponent {
@@ -31,15 +32,12 @@ export class ContentComponent {
   hasAudio: boolean = false;
   hasVideo: boolean = false;
   baseTitle: string = "Flimmerkiste";
-  tocList: HTMLElement;
-  showToc: boolean = false;
   currentIndex = -1;
   prevPost?: Post;
   nextPost?: Post;
   randomPost?: Post;
 
   private readonly route = inject(ActivatedRoute);
-  private readonly location = inject(Location);
   private readonly titleService = inject(Title);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly host = inject(ElementRef).nativeElement as HTMLElement;
@@ -138,71 +136,6 @@ export class ContentComponent {
       anchor.textContent = '#';
       element.append(anchor);
     });
-    if (this.tocList) {
-      this.tocList.innerHTML = '';
-      this.generateTocList();
-    }
-  }
-
-  goBack(): void {
-    this.location.back();
-  }
-
-  share(event): void {
-    if (navigator.share) {
-      navigator.share({
-        title: this.titleService.getTitle(),
-        url: window.location.href
-      })
-      .then(() => console.log('Successful share'))
-      .catch((error) => console.log('Error sharing', error));
-    }
-    else {
-      navigator.clipboard.writeText(window.location.href);
-    }
-    const img = event.target.firstElementChild;
-    const iconPath = '/assets/icons/';
-    img.src = iconPath + 'clipboard-check.svg';
-    setTimeout(() => {
-      img.src = iconPath + 'share.svg';
-    }, 1337);
-  }
-
-  toggle(): void {
-    this.showToc = !this.showToc;
-    if (!this.tocList) {
-      this.generateTocList();
-    }
-  }
-
-  generateTocList(): void {
-    this.tocList = this.host.querySelector<HTMLElement>('.toc');
-    let currentH2Li = null;
-    const elements = this.host.querySelectorAll('h2[id],h3[id],h4[id]');
-    elements.forEach(element => {
-      if (element.tagName === 'H2') {
-        currentH2Li = this.createTocElement(element);
-        this.tocList.appendChild(currentH2Li);
-      }
-      else if (element.tagName === 'H3') {
-        let sublist = currentH2Li.querySelector('ul');
-        if (!sublist) {
-          sublist = document.createElement('ul');
-          currentH2Li.appendChild(sublist);
-        }
-        sublist.appendChild(this.createTocElement(element));
-      }
-    });
-  }
-
-  createTocElement(element: Element): HTMLLIElement {
-    const li = document.createElement('li');
-    const a = document.createElement('a');
-    a.href = `#${element.id}`;
-    a.textContent = element.textContent.replace('#' ,'');
-    li.appendChild(a);
-
-    return li;
   }
 
   convertDurationtoSeconds(duration: string): number {

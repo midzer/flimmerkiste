@@ -1,0 +1,102 @@
+<app-page-nav></app-page-nav>
+<h1>Games</h1>
+<p>I collect and create <a href="https://emscripten.org/">Emscripten</a> web ports, mostly discovered at <a href="https://osgameclones.com/">Open Source Game Clones</a>. Each get a "ninja rating" of 1-5 🥷 depending on the fun, overall impression and quality of the port. Untested games get a 🐱 (temporarily).</p>
+<form class="filters" role="search" (submit)="$event.preventDefault()">
+  <label class="search">Search
+    <input #searchInput type="search" placeholder="Name or original" autocomplete="off" [value]="search()" (input)="search.set(searchInput.value)">
+  </label>
+  <label>Genre
+    <select #genreSelect (change)="genre.set(genreSelect.value)">
+      <option value="" [selected]="!genre()">All</option>
+      @for (name of genres; track name) {
+        <option [value]="name" [selected]="genre() === name">{{ name }}</option>
+      }
+    </select>
+  </label>
+  <label>Players
+    <select #playersSelect (change)="players.set(playersSelect.value)">
+      <option value="" [selected]="!players()">All</option>
+      <option value="single" [selected]="players() === 'single'">Singleplayer</option>
+      <option value="multi" [selected]="players() === 'multi'">Multiplayer</option>
+    </select>
+  </label>
+  <label>Rating
+    <select #ratingSelect (change)="minRating.set(+ratingSelect.value)">
+      <option value="0" [selected]="!minRating()">All</option>
+      @for (rating of ratings; track rating) {
+        <option [value]="rating" [selected]="minRating() === rating">{{ rating === 5 ? '5 🥷' : rating + '+ 🥷' }}</option>
+      }
+    </select>
+  </label>
+  <div class="sort">
+    <label>Sort by
+      <select #sortSelect (change)="sortBy($any(sortSelect.value))">
+        @for (option of sortOptions; track option.key) {
+          <option [value]="option.key" [selected]="sortKey() === option.key">{{ option.label }}</option>
+        }
+      </select>
+    </label>
+    <button type="button" (click)="descending.set(!descending())"
+      [title]="descending() ? 'Sorted descending' : 'Sorted ascending'"
+      [attr.aria-label]="descending() ? 'Sorted descending, switch to ascending' : 'Sorted ascending, switch to descending'">{{ descending() ? '↓' : '↑' }}</button>
+  </div>
+  <label class="check">
+    <input #mobileInput type="checkbox" [checked]="mobileOnly()" (change)="mobileOnly.set(mobileInput.checked)"> 📱 Mobile
+  </label>
+  @if (hasSaves) {
+    <label class="check">
+      <input #savesInput type="checkbox" [checked]="savesOnly()" (change)="savesOnly.set(savesInput.checked)"> 💾 Saves
+    </label>
+  }
+</form>
+
+<div class="summary">
+  <span role="status">{{ games().length }} of {{ total }} games</span>
+  @if (isFiltered()) {
+    <button type="button" (click)="resetFilters()">Reset filters</button>
+  }
+</div>
+
+<ul class="grid">
+  @for (game of games(); track game.id) {
+    <li class="card" [id]="game.id">
+      @if (game.screenshot) {
+        <a #screenshot class="thumb" [href]="'/assets/games/' + game.id + '.webp'">
+          <img [src]="'/assets/games/thumbs/' + game.id + '.webp'" width="240" height="180" [alt]="game.name + ' screenshot'" loading="lazy">
+        </a>
+      } @else {
+        <div class="thumb" aria-hidden="true">🎮</div>
+      }
+      <div class="body">
+        <h2>{{ game.name }}</h2>
+        <div>{{ originLabel(game) }}</div>
+        <div>{{ game.genre }} · {{ playersLabel(game) }}</div>
+        @if (game.rating) {
+          <div role="img" [attr.aria-label]="'Rated ' + game.rating + ' of 5'">{{ '🥷'.repeat(game.rating) }}</div>
+        } @else {
+          <div role="img" aria-label="Untested">🐱</div>
+        }
+        <ul class="badges">
+          @if (game.mobile) { <li>📱 Mobile</li> }
+          @if (game.saves) { <li>💾 Saves</li> }
+          @if (game.webgl2) { <li>Needs WebGL2</li> }
+          @if (game.sizeMb) { <li>{{ game.sizeMb }} MB</li> }
+        </ul>
+        <div class="links">
+          @if (game.repo) { <a [href]="game.repo" [attr.aria-label]="game.name + ' repository'">Repo</a> }
+          @if (game.wiki) { <a [href]="game.wiki" [attr.aria-label]="game.name + ' wiki'">Wiki</a> }
+          @if (game.play) {
+            <a class="play" [href]="game.play" target="_blank" rel="noopener"
+              [attr.aria-label]="'Play ' + game.name + (isExternal(game) ? ' on external site' : '') + ' (new tab)'">Play{{ isExternal(game) ? ' external' : '' }}</a>
+          } @else {
+            <span>Currently unavailable</span>
+          }
+        </div>
+      </div>
+    </li>
+  } @empty {
+    <li class="empty">No games match these filters.</li>
+  }
+</ul>
+
+<app-webring></app-webring>
